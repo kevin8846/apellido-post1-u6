@@ -1,0 +1,111 @@
+README – Laboratorio NASM (Instrucciones Mixtas x86)
+1. Estudiante
+
+Kevin Tarazona
+
+2. Descripción del proyecto
+
+Este laboratorio implementa un programa en ensamblador NASM (.COM para DOS) que demuestra el uso de distintas categorías de instrucciones del conjunto x86, incluyendo:
+
+Transferencia de datos
+Operaciones aritméticas
+Operaciones lógicas
+Control de flujo (condicionales y bucles)
+
+El programa fue ejecutado y verificado en DOSBox utilizando DEBUG para observar el comportamiento de registros y flags del procesador.
+
+3. Herramientas utilizadas
+DOSBox 0.74
+NASM 2.11+
+DEBUG.COM
+Editor de texto (VSCode / Notepad++)
+4. Estructura del proyecto
+ASM_LAB6/
+│
+├── lab6_instrucciones.asm   → Código fuente en ensamblador
+├── lab6.com                 → Ejecutable DOS generado por NASM
+└── README.md                → Documentación del laboratorio
+5. Compilación
+
+El programa se compiló con el siguiente comando:
+
+nasm -f bin lab6_instrucciones.asm -o lab6.com
+
+Resultado: compilación exitosa sin errores.
+
+6. Ejecución
+
+En DOSBox:
+
+lab6
+
+El programa se ejecuta correctamente en formato .COM bajo DOS.
+
+7. Depuración (DEBUG)
+
+Se utilizó DEBUG para análisis paso a paso:
+
+debug lab6.com
+
+Comandos usados:
+
+t → ejecución paso a paso
+r → visualización de registros
+g → ejecución completa
+8. Resultados observados
+
+Operaciones aritméticas:
+
+ADD: AX = 57 (0x39)
+SUB: cambios en SF/CF
+MUL y DIV: operaciones correctas
+
+Control de flujo:
+
+CMP comparó valores correctamente
+LOOP ejecutó iteraciones controladas
+
+Resultado del bucle:
+
+Suma final: AX = 15 (1+2+3+4+5)
+9. Variante del bucle (Factorial)
+
+Se modificó el bucle para calcular el factorial de 5:
+
+mov ax, 1
+mov cx, 5
+mov bx, 1
+
+fact_loop:
+mul bx
+inc bx
+loop fact_loop
+
+Resultado esperado:
+
+AX = 120 (0x78)
+10. Análisis de instrucciones
+
+LOOP:
+
+Usa CX como contador automático
+Decrementa CX hasta llegar a cero
+
+DEC + JNZ:
+
+Más flexible que LOOP
+Permite condiciones personalizadas
+Común en programación de bajo nivel moderna
+11. Conclusión
+
+Este laboratorio permitió comprender el funcionamiento interno del procesador x86 mediante el uso de instrucciones básicas en ensamblador. Se observaron cambios en registros, flags y flujo de ejecución, reforzando la comprensión de arquitectura de bajo nivel.
+
+12. Evidencias
+
+Se adjuntan capturas de:
+
+Compilación exitosa en NASM
+Ejecución en DEBUG
+Registro AX = 57
+Registro AX = 15
+Ejecución del bucle y análisis de flags
